@@ -1,0 +1,25 @@
+# ── Core ──────────────────────────────────────────────────────────────────────
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9          # file uploads in FastAPI
+pydantic==2.8.2
+
+# ── Groq ──────────────────────────────────────────────────────────────────────
+groq==0.9.0
+
+# ── Vector DB ─────────────────────────────────────────────────────────────────
+qdrant-client==1.10.1
+
+# ── Embeddings (no PyTorch — works natively on Windows) ───────────────────────
+fastembed==0.3.6                 # replaces sentence-transformers + torch entirely
+
+# ── PDF parsing ───────────────────────────────────────────────────────────────
+PyMuPDF==1.24.9                  # fitz — text-based PDF extraction
+
+# ── CSV / JSON parsing ────────────────────────────────────────────────────────
+pandas==2.2.2
+openpyxl==3.1.5                  # for .xlsx files if needed
+
+# ── Utils ─────────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1
+httpx==0.27.0
