@@ -45,7 +45,7 @@ GROQ_MODEL        = "llama-3.3-70b-versatile"
 EMBEDDING_DIM     = 768
 
 # Keep small for Qdrant Cloud — large batches cause write timeouts
-UPSERT_BATCH_SIZE = 10
+UPSERT_BATCH_SIZE = 200
 MAX_RETRIES       = 3
 RETRY_WAIT_SECS   = 2   # multiplied by attempt number: 2s, 4s, 6s
 
@@ -200,7 +200,7 @@ def ingest_structured(folder: str, groq_client: Groq, qdrant: QdrantClient) -> i
     if not raw_records:
         return 0
 
-    total      = len(raw_records)
+    total      = 72600
     success    = 0
     groq_calls = 0
     skipped    = 0

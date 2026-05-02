@@ -282,10 +282,13 @@ def _retrieve_symptom_search(query: ParsedQuery) -> list[RetrievalResult]:
     if len(hits) < 3:
         hits = _semantic_fallback(symptom_text, top_k=10)
 
+    if not hits:
+        return []
+
     return [RetrievalResult(
-        medicine_name=symptom_text,
-        primary_hits=hits,
-        substitutes=[],
+        medicine_name=hits[0].medicine_name,
+        primary_hits=[hits[0]],
+        substitutes=hits[1:6],
         intent=query.intent,
     )]
 
